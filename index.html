@@ -225,7 +225,21 @@
     .seal {
       position: absolute; bottom: 14px; right: 18px; width: 46px; height: 46px;
       border: 3px double #ab6588; border-radius: 50%; display: grid; place-items: center;
-      color: #884466; background: #f6d4d9; font-size: 22px; transform: rotate(-12deg); pointer-events: none;
+      color: #884466; background: #f6d4d9; font-size: 22px; padding: 0; transform: rotate(-12deg);
+    }
+    @media (hover:hover) {
+      .seal:hover:not(.kissed) { background: #f8c6d1; color: #713351; }
+    }
+    .seal.kissed { background: none; border-color: transparent; cursor: default; }
+    .kiss-stamp {
+      position: absolute; width: 76px; height: 48px; right: -3px; bottom: -3px;
+      color: #b62552; mix-blend-mode: multiply; pointer-events: none;
+      animation: kiss-press .38s cubic-bezier(.2,.8,.3,1) both;
+    }
+    @keyframes kiss-press {
+      from { opacity: 0; transform: scale(1.24) rotate(-7deg); }
+      68% { opacity: 1; transform: scale(.94); }
+      to { opacity: 1; transform: none; }
     }
     .confetti { position: fixed; z-index: 9; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .sr-only {
@@ -380,7 +394,17 @@
         </div>
         <article class="letter" aria-label="Your birthday letter">
           <div id="letter-body"></div>
-          <div class="seal" aria-hidden="true">♡</div>
+          <button class="seal" type="button" id="kiss-seal" aria-label="Leave a kiss on the letter">
+            <span id="seal-heart" aria-hidden="true">♡</span>
+            <svg class="kiss-stamp" id="kiss-stamp" viewBox="0 0 108 68" aria-hidden="true" hidden>
+              <g fill="currentColor">
+                <path d="M5 35c11-5 19-15 28-21 7-5 15-3 21 3 6-7 15-11 22-8 11 4 17 14 27 19-9 2-17 1-26-1-8-2-15-1-22 2-8 4-17 0-25 1-9 1-17 5-25 5Z"/>
+                <path d="M5 38c13 1 22-4 32-3 8 1 13 4 19 2 10-3 17-7 26-6 9 1 16 0 22-1-7 9-14 23-30 28-24 7-50 2-69-20Z"/>
+              </g>
+              <path d="m21 26 6-2m4-6 6-3m3 7 4 2m4-6 3 3m16-8 5-1m4 7 6 3m-62 19 7 4m2-6 5 7m4-6 3 11m5-8 1 9m6-11 1 13m6-14-1 9m8-14-3 14m8-14-2 9m8-11-4 9m11-13-3 5m-54 8 5 3m40 3 8-3" fill="none" stroke="#ffd6d3" stroke-opacity=".62" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <span id="kiss-status" class="sr-only" role="status"></span>
         </article>
       </section>
       <noscript><p>This little birthday adventure needs JavaScript to open. Happy birthday, Princess. ♡</p></noscript>
@@ -696,8 +720,27 @@
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     });
 
+    const kissSeal = $("#kiss-seal");
+    const kissStamp = $("#kiss-stamp");
+    const sealHeart = $("#seal-heart");
+    const kissStatus = $("#kiss-status");
+
+    kissSeal.addEventListener("click", () => {
+      if (!kissStamp.hasAttribute("hidden")) return;
+      sealHeart.hidden = true;
+      kissStamp.removeAttribute("hidden");
+      kissSeal.classList.add("kissed");
+      kissSeal.setAttribute("aria-disabled", "true");
+      kissStatus.textContent = "A lipstick kiss is stamped on the letter.";
+    });
+
     $("#replay").addEventListener("click", () => {
       stopConfetti();
+      sealHeart.hidden = false;
+      kissStamp.setAttribute("hidden", "");
+      kissSeal.classList.remove("kissed");
+      kissSeal.removeAttribute("aria-disabled");
+      kissStatus.textContent = "";
       found.clear();
       stars.forEach((star, i) => {
         star.setAttribute("aria-pressed", "false");
