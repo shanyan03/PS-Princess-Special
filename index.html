@@ -210,9 +210,11 @@
       object-fit: cover; transform: scaleX(-1); background: #140d21;
     }
     .pinch-ring { position: absolute; bottom: 14px; left: 14px; z-index: 4; width: 36%; min-width: 99px; height: 5px; border-radius: 8px; overflow: hidden; accent-color: #ffd39f; }
-    .finale .copy { padding: 43px 0; }
+    .finale { grid-template-rows: 1fr auto auto 1fr; }
+    .finale .copy { grid-area: 2 / 1; padding: 30px 0 0; }
     .finale h2 { font-size: clamp(45px, 5.5vw, 78px); }
     .letter {
+      grid-area: 1 / 2 / -1;
       position: relative; color: #3e2541; background:
         repeating-linear-gradient(0deg, transparent 0px 33px, #7c4b7010 33px 34px), #fbefdf;
       border: 1px solid #f8cccb; border-radius: 7px; box-shadow: 0 20px 48px #08061270;
@@ -252,6 +254,22 @@
       68% { transform: rotate(-12deg) scale(.94); }
       to { transform: rotate(-12deg); }
     }
+    .memories { grid-area: 3 / 1; margin: 26px 0 30px; width: min(100%, 420px); }
+    .memories img {
+      display: block; width: 100%; height: auto; border: 1px solid #79536f;
+      border-radius: 8px; background: #2c1c33; box-shadow: 0 12px 32px #09061380;
+    }
+    .memories figcaption { margin-top: 13px; text-align: center; }
+    .save-memories {
+      min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid #ac6d92; border-radius: 100px; padding: 7px 15px; color: #ffcade;
+      background: #442940; text-decoration: none; font-size: 14px; font-weight: 600;
+      transition: background .2s, color .2s;
+    }
+    .save-memories svg { width: 16px; height: 16px; }
+    @media (hover:hover) {
+      .save-memories:hover { background: #633955; color: #fff0f5; }
+    }
     .confetti { position: fixed; z-index: 9; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -280,6 +298,7 @@
       .next-wish { grid-area: auto; grid-row: 4; }
       .progress li { flex-direction: column; gap: 1px; justify-content: center; min-height: 48px; padding: 5px 2px; font-size: 10px; }
       .letter { margin: 0; }
+      .memories { align-self: center; margin: 24px 0 0; }
       .plate-tag { left: 18px; top: 16px; }
       .plate-tag.bottom { bottom: 13px; right: 16px; }
     }
@@ -430,6 +449,18 @@
           </span>
           <span id="kiss-status" class="sr-only" role="status"></span>
         </article>
+        <figure class="memories">
+          <img src="little-moments-preview.webp" alt="Little moments with you: a scrapbook of six photos together and on our outings." width="1080" height="810" loading="lazy" decoding="async">
+          <figcaption>
+            <a class="save-memories" href="little-moments-hd.jpg" download="little-moments-with-you.jpg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 13C9.1 11.2 5.5 8.6 5.5 5.9c0-3.4 4.6-4.3 6.5-1.1 1.9-3.2 6.5-2.3 6.5 1.1 0 2.7-3.6 5.3-6.5 7.1Z"/>
+                <path d="M12 15v7m-3-3 3 3 3-3"/>
+              </svg>
+              Save our memories
+            </a>
+          </figcaption>
+        </figure>
       </section>
       <noscript><p>This little birthday adventure needs JavaScript to open. Happy birthday, Princess. ♡</p></noscript>
     </main>
