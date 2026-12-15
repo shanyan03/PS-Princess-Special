@@ -230,7 +230,44 @@
     .signature button, .seal { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
     .letter-cat {
       position: absolute; top: clamp(11px, 1.5vw, 22px); right: clamp(14px, 2vw, 27px);
-      width: clamp(52px, 10vw, 70px); height: auto; pointer-events: none;
+      width: clamp(52px, 10vw, 70px); min-height: 44px; display: grid; place-items: center;
+      background: none; border: 0; border-radius: 10px; padding: 0; touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .letter-cat:focus-visible { outline-color: #a45277; outline-offset: 2px; }
+    .letter-cat svg { display: block; width: 100%; overflow: visible; pointer-events: none; }
+    .cat-pose, .cat-sparkle, .cat-heart { transform-box: fill-box; }
+    .cat-pose { transform-origin: center bottom; animation: cat-peek 4.5s ease-in-out; }
+    .cat-sparkle { transform-origin: center; animation: cat-twinkle 4.5s ease-in-out; }
+    .cat-hearts, .cat-mrrp { opacity: 0; }
+    .letter-cat.is-petted .cat-pose { animation: cat-hop .65s ease-in-out both; }
+    .letter-cat.is-petted .cat-smile { opacity: 0; }
+    .letter-cat.is-petted .cat-mrrp, .letter-cat.is-petted .cat-hearts { opacity: 1; }
+    .letter-cat.is-petted .cat-heart { transform-origin: center; animation: cat-love .8s ease-out both; }
+    .letter-cat.is-petted .cat-heart:nth-child(2) { animation-delay: .09s; }
+    .letter-cat.is-petted .cat-heart:nth-child(3) { animation-delay: .17s; }
+    @media (hover:hover) {
+      .letter-cat:hover .cat-sparkle { fill: #bc6b8c; }
+    }
+    @keyframes cat-peek {
+      0%, 37%, 66%, 100% { transform: none; }
+      46% { transform: translateY(-2px) rotate(-5deg); }
+      55% { transform: translateY(-2px) rotate(4deg); }
+    }
+    @keyframes cat-twinkle {
+      0%, 37%, 66%, 100% { transform: none; }
+      49% { transform: scale(1.3) rotate(18deg); }
+    }
+    @keyframes cat-hop {
+      0%, 100% { transform: none; }
+      15% { transform: scale(1.06,.92); }
+      46% { transform: translateY(-7px) rotate(-7deg); }
+      76% { transform: scale(1.04,.95) rotate(3deg); }
+    }
+    @keyframes cat-love {
+      0% { opacity: 0; transform: translateY(4px) scale(.35); }
+      25%, 61% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-9px) scale(1.18); }
     }
     #letter-body { padding-bottom: 23px; }
     .seal {
@@ -305,6 +342,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
       .confetti { display: none; }
+      .letter-cat .cat-pose, .letter-cat .cat-sparkle, .letter-cat.is-petted .cat-heart { animation: none; }
     }
   </style>
 </head>
@@ -423,17 +461,29 @@
           </div>
         </div>
         <article class="letter" aria-label="Your birthday letter">
-          <svg class="letter-cat" viewBox="0 0 84 62" aria-hidden="true">
-            <path d="M9 50c14 4 36 5 63 1" fill="none" stroke="#c5a0aa" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M21 46c-7-6-7-13-5-20l-1-15c0-2 2-3 4-2l12 8c7-2 14-2 21 0L63 8c2-1 4 0 4 2l-1 15c5 8 5 16-2 21-9 7-34 8-43 0Z" fill="#fffdf8" stroke="#a9808d" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="m20 16 1 9 6-5Zm37 4 5 5 1-10Z" fill="#efbcc8"/>
-            <path d="M27 34q3-4 6 0m16 0q3-4 6 0m-14 4v2m-4 1q2 3 4 0 2 3 4 0" fill="none" stroke="#895e6e" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M39 37q2-2 4 0l-2 2Z" fill="#bc7a91"/>
-            <ellipse cx="24" cy="39" rx="3" ry="1.7" fill="#f4cad2"/>
-            <ellipse cx="58" cy="39" rx="3" ry="1.7" fill="#f4cad2"/>
-            <path d="M25 45c-6 0-7 9 0 9s9-8 3-9m23 0c-6 0-7 9 0 9s9-8 3-9" fill="#fffdf8" stroke="#a9808d" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M74 17q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z" fill="#d3a1ae"/>
-          </svg>
+          <button class="letter-cat" type="button" id="letter-cat" aria-label="Pet the little white cat">
+            <svg viewBox="0 0 84 62" aria-hidden="true" focusable="false">
+              <path d="M9 50c14 4 36 5 63 1" fill="none" stroke="#c5a0aa" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="cat-pose">
+                <path d="M21 46c-7-6-7-13-5-20l-1-15c0-2 2-3 4-2l12 8c7-2 14-2 21 0L63 8c2-1 4 0 4 2l-1 15c5 8 5 16-2 21-9 7-34 8-43 0Z" fill="#fffdf8" stroke="#a9808d" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="m20 16 1 9 6-5Zm37 4 5 5 1-10Z" fill="#efbcc8"/>
+                <path d="M27 34q3-4 6 0m16 0q3-4 6 0" fill="none" stroke="#895e6e" stroke-width="1.3" stroke-linecap="round"/>
+                <path class="cat-smile" d="M41 38v2m-4 1q2 3 4 0 2 3 4 0" fill="none" stroke="#895e6e" stroke-width="1.3" stroke-linecap="round"/>
+                <ellipse class="cat-mrrp" cx="41" cy="42" rx="2.6" ry="2.1" fill="#a75b77"/>
+                <path d="M39 37q2-2 4 0l-2 2Z" fill="#bc7a91"/>
+                <ellipse cx="24" cy="39" rx="3" ry="1.7" fill="#f4cad2"/>
+                <ellipse cx="58" cy="39" rx="3" ry="1.7" fill="#f4cad2"/>
+                <path d="M25 45c-6 0-7 9 0 9s9-8 3-9m23 0c-6 0-7 9 0 9s9-8 3-9" fill="#fffdf8" stroke="#a9808d" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+              <path class="cat-sparkle" d="M74 17q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z" fill="#d3a1ae"/>
+              <g class="cat-hearts">
+                <path class="cat-heart" d="M8 25C2 22 0 19 2 17c2-2 4 0 6 2 1-2 4-4 6-2 2 2 0 5-6 8Z" fill="#cf7b9b"/>
+                <path class="cat-heart" d="M40 13C30 8 29 3 33 2c3-1 6 2 7 4 1-2 4-5 7-4 4 1 3 6-7 11Z" fill="#dc90aa"/>
+                <path class="cat-heart" d="M78 19c-6-3-8-6-6-8 2-2 5 0 6 2 1-2 4-4 6-2 2 2 0 5-6 8Z" fill="#ba6488"/>
+              </g>
+            </svg>
+          </button>
+          <span id="cat-status" class="sr-only" role="status"></span>
           <div id="letter-body"></div>
           <button class="seal" type="button" id="kiss-seal" aria-label="Leave a kiss on the letter">
             <span aria-hidden="true">♡</span>
@@ -796,8 +846,29 @@
     }
     kissSeal.addEventListener("click", stampKiss);
 
+    const letterCat = $("#letter-cat");
+    const catStatus = $("#cat-status");
+    let catTimer;
+
+    function resetCat() {
+      clearTimeout(catTimer);
+      letterCat.classList.remove("is-petted");
+      catStatus.textContent = "";
+    }
+
+    letterCat.addEventListener("click", () => {
+      resetCat();
+      // Flush the previous pose so quick taps can restart the hop.
+      void letterCat.offsetWidth;
+      letterCat.classList.add("is-petted");
+      catStatus.textContent = "Mrrp! The little cat sends you hearts.";
+      chime([698.46, 932.33]);
+      catTimer = setTimeout(resetCat, 1100);
+    });
+
     $("#replay").addEventListener("click", () => {
       stopConfetti();
+      resetCat();
       kissStamp.hidden = true;
       kissSeal.classList.remove("kissed");
       kissStatus.textContent = "";
