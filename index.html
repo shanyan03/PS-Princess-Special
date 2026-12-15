@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e24">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Princess Special ✦</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #100e24; --cream: #fff2df; --ink: #eae0f1; --soft: #bfb1d0;
+      --rose: #ffc1cf; --line: #443953;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Avenir Next", Avenir, "Trebuchet MS", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0; min-width: 280px; min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 82% 22%, #302145 0%, transparent 47%),
+        radial-gradient(ellipse at 12% 100%, #25172f 0%, transparent 49%),
+        var(--night);
+      color: var(--ink); font-family: var(--sans); line-height: 1.6;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .32;
+      background-image: radial-gradient(#efdaf0 1px, transparent 1px), radial-gradient(#e49cb6 .8px, transparent .8px);
+      background-position: 18px 10px, 43px 56px; background-size: 127px 113px, 179px 173px;
+      mask-image: linear-gradient(to bottom, #000, transparent 90%);
+    }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    button:focus-visible, textarea:focus-visible, a:focus-visible, h1:focus-visible, h2:focus-visible {
+      outline: 2px solid #ffd99f; outline-offset: 5px;
+    }
+    a { color: inherit; }
+    .mono {
+      font-family: var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    }
+    .frame { position: relative; width: min(1120px, calc(100% - 104px)); margin: auto; padding-bottom: 38px; }
+    .top {
+      min-height: 91px; display: flex; gap: 20px; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--cream); }
+    .brand-mark {
+      width: 39px; height: 39px; border: 1px solid #805e84; transform: rotate(45deg);
+      display: grid; place-items: center; border-radius: 8px; margin: 0 4px;
+    }
+    .brand-mark span { transform: rotate(-45deg); color: var(--rose); font-size: 23px; line-height: 1; }
+    .brand strong { display: block; font-family: var(--serif); font-size: 17px; font-weight: normal; line-height: 1.12; }
+    .sound {
+      background: #171127; color: var(--ink); border: 1px solid #64526f; border-radius: 100px;
+      padding: 7px 13px; min-height: 40px; font-size: 11px; white-space: nowrap;
+    }
+    .sound span:first-child { font-size: 14px; margin-right: 4px; color: var(--rose); }
+    .sound[aria-pressed=true] { border-color: var(--rose); color: var(--rose); }
+    .stage {
+      min-height: 572px; position: relative; display: grid;
+      grid-template-columns: .97fr 1fr; align-items: center; column-gap: clamp(24px, 5vw, 76px);
+    }
+    .stage > * { min-width: 0; }
+    .stage.enter { animation: arrive .6s ease-out both; }
+    @keyframes arrive { from { opacity: .75; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .copy { padding: 42px 0; }
+    h1, h2 { font-family: var(--serif); color: var(--cream); font-weight: normal; margin: 0; letter-spacing: -.055em; }
+    h1 { font-size: clamp(63px, 7.4vw, 112px); line-height: .93; }
+    h1 em, h2 em { color: var(--rose); font-weight: normal; }
+    h2 { font-size: clamp(49px, 6.05vw, 84px); line-height: 1; }
+    .lede { color: var(--ink); font-size: clamp(16px, 1.5vw, 19px); max-width: 390px; margin: 22px 0 27px; }
+    .primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 21px;
+      min-height: 52px; padding: 12px 23px; border: 1px solid #ffcfda;
+      border-radius: 5px; background: #ffc3d3; color: #2a132d; font-weight: 700; font-size: 15px;
+      box-shadow: 0 0 24px #ee83b32c, inset 0 1px #fff7; transition: background .2s, transform .2s;
+    }
+    @media (hover:hover) {
+      .primary:hover:not(:disabled) { background: #ffdae3; transform: translateY(-2px); }
+      .sound:hover, .subtle:hover { color: var(--rose); border-color: var(--rose); }
+    }
+    .primary:disabled { opacity: .56; box-shadow: none; }
+    .note { color: var(--soft); margin: 13px 0 0; font-size: 13px; }
+    .subtle {
+      min-height: 42px; padding: 7px 12px; color: var(--ink);
+      background: transparent; border: 1px solid #655371; border-radius: 5px; font-size: 13px;
+    }
+    .link-button {
+      min-height: 42px; border: 0; background: none; color: var(--soft); font-size: 13px; padding: 4px 0;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .link-button:hover { color: var(--cream); }
+    .art {
+      isolation: isolate; width: 100%; aspect-ratio: 1.065; position: relative; overflow: hidden;
+      border: 1px solid #62506d; border-radius: 8px;
+      background: radial-gradient(ellipse at 50% 48%, #6a3b624d 0%, #1f173466 57%, #130e2477 85%);
+    }
+    .art:before {
+      content: ""; position: absolute; inset: 9px; pointer-events: none; z-index: 1;
+      background: linear-gradient(var(--rose),var(--rose)) left top / 12px 1px,
+        linear-gradient(var(--rose),var(--rose)) left top / 1px 12px,
+        linear-gradient(var(--rose),var(--rose)) right top / 12px 1px,
+        linear-gradient(var(--rose),var(--rose)) right top / 1px 12px,
+        linear-gradient(var(--rose),var(--rose)) right bottom / 12px 1px,
+        linear-gradient(var(--rose),var(--rose)) right bottom / 1px 12px,
+        linear-gradient(var(--rose),var(--rose)) left bottom / 12px 1px,
+        linear-gradient(var(--rose),var(--rose)) left bottom / 1px 12px;
+      background-repeat: no-repeat; opacity: .65;
+    }
+    .plate-tag { position: absolute; z-index: 2; color: #e6c8dd; font-size: 9px; top: 19px; left: 26px; margin: 0; }
+    .plate-tag.bottom { top: auto; bottom: 17px; left: auto; right: 23px; color: var(--rose); }
+    .diagram { width: 100%; height: 100%; display: block; }
+    .heart-glow { filter: drop-shadow(0 0 19px #f29db066); }
+    .orbit-star { animation: breathe 4s ease-in-out infinite alternate; }
+    .orbit-star.delayed { animation-delay: -2.2s; }
+    @keyframes breathe { from { opacity: .55; } to { opacity: 1; } }
+    .progress {
+      display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0;
+      border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: #130e2380;
+    }
+    .progress li {
+      display: flex; min-height: 60px; align-items: center; gap: 10px; padding: 8px 16px;
+      border-right: 1px solid var(--line); color: var(--soft); font-size: 12px;
+    }
+    .progress li:last-child { border-right: 0; }
+    .progress .index { color: #c0a9cb; font-size: 11px; }
+    .progress li[aria-current=step] { background: #54345456; box-shadow: inset 0 2px var(--rose); color: var(--cream); }
+    .progress li[aria-current=step] .index, .progress li.complete .index { color: var(--rose); }
+    .log {
+      display: grid; align-content: start; gap: 14px; margin: 0 0 20px; padding: 0;
+      min-height: 115px; list-style: none; font-size: 14px; line-height: 1.7;
+    }
+    .log li {
+      display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: start;
+      column-gap: 10px; color: var(--soft);
+    }
+    .log li::before { content: "◇"; color: #cbacd0; font-size: 17px; line-height: 1.4; }
+    .log li.found { color: var(--cream); }
+    .log li.found::before { content: "✦"; color: var(--rose); }
+    .star-stage { grid-template-rows: 1fr auto auto auto 1fr; padding-block: 24px; }
+    .star-stage .copy { grid-area: 2 / 1; padding: 0; }
+    .star-stage .art { grid-area: 1 / 2 / -1; }
+    .star-stage .log { grid-area: 3 / 1; }
+    .next-wish { grid-area: 4 / 1; align-self: start; justify-self: start; }
+    .star-button {
+      position: absolute; z-index: 2; transform: translate(-50%, -50%);
+      width: clamp(48px, 6.7vw, 65px); aspect-ratio: 1; color: #ffd2de;
+      border: 1px dashed #df9ebd; border-radius: 50%; background: #3d2543;
+      display: grid; place-items: center; line-height: 1; font-size: 33px;
+      box-shadow: 0 0 17px #f4a5c948; transition: background .2s, scale .2s;
+    }
+    .star-button:hover { background: #664364; scale: 1.07; }
+    .star-button[aria-pressed=true] { border: 1px solid #fff0bd; background: #ffcee2; color: #4e2a51; box-shadow: 0 0 28px #ffc4d978; }
+    .star-button[data-star="0"] { left: 23%; top: 63%; }
+    .star-button[data-star="1"] { left: 47%; top: 31%; }
+    .star-button[data-star="2"] { left: 77%; top: 57%; }
+    .wish-label { display: block; color: var(--cream); margin-bottom: 8px; font-size: 14px; }
+    textarea {
+      display: block; width: 100%; min-height: 73px; resize: vertical; padding: 11px;
+      border: 1px solid #755f80; border-radius: 5px; color: var(--cream); background: #171024; font-size: 16px;
+    }
+    textarea::placeholder { color: #bcacc7; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 11px; margin-top: 16px; }
+    .wish-status { min-height: 20px; margin-bottom: 0; }
+    .cake { position: relative; container-type: inline-size; }
+    .cake-scene {
+      position: absolute; inset: 0; background:
+        radial-gradient(ellipse at 50% 43%, #e490b322, transparent 33%),
+        repeating-radial-gradient(circle at 50% 49%, transparent 0 15%, #e6bbd71e 15.2% 15.4%, transparent 15.6% 21%);
+    }
+    .cake-tier { position: absolute; border: 1px solid #ffdbdfac; left: 50%; transform: translateX(-50%); }
+    .cake-tier.low {
+      bottom: 22%; width: 52%; height: 22%; border-radius: 15% 15% 12% 12% / 22% 22% 17% 17%;
+      background: linear-gradient(180deg,#ffd1d4 0 28%,#b45a84 29% 32%,#e789a6 33% 63%,#f3a7ba 64% 72%,#bd6a95 73% 100%);
+      box-shadow: inset -12px -5px 22px #61295051, 0 14px 28px #0e071a85;
+    }
+    .cake-tier.high {
+      bottom: 43%; width: 38%; height: 15%; border-radius: 13% 13% 12% 12% / 25% 25% 15% 15%;
+      background: linear-gradient(180deg, #ffe0da 0 41%, #f6b7c0 42% 69%, #bb5f85 70% 75%, #e884a1 76% 100%);
+      box-shadow: inset -12px -5px 24px #61295045;
+    }
+    .dish {
+      position: absolute; bottom: 19%; left: 18%; width: 64%; height: 6%; border-radius: 100%;
+      border: 1px solid #e4b9d3; background: #b98fb6; box-shadow: 0 8px 0 #6b537a, 0 12px 20px #140a1e;
+    }
+    .candle {
+      position: absolute; bottom: 57%; width: 3.8%; height: 13%; left: 48.1%;
+      border-radius: 4px 4px 0 0; background: repeating-linear-gradient(-38deg,#ffdfac 0 18%,#e59cbc 19% 39%);
+    }
+    .flame {
+      position: absolute; width: 4.1%; height: 8%; bottom: 70%; left: 48%; border-radius: 85% 30% 58% 58%;
+      background: radial-gradient(ellipse at 50% 72%, #fff7cd 8%, #ffe5a3 48%, #ff9bad 100%);
+      box-shadow: 0 0 12px 4px #ffcfaa9e, 0 0 40px 14px #ffa48a5e; transform-origin: bottom;
+      animation: flicker .55s ease-in-out infinite alternate;
+    }
+    @keyframes flicker { from { transform: rotate(-5deg) scaleY(.93); } to { transform: rotate(7deg) scaleY(1.08); } }
+    .out .flame { animation: vanish .32s linear both; }
+    .out .candle { background: repeating-linear-gradient(-38deg,#e3c198 0 18%,#925d88 19% 39%); }
+    @keyframes vanish { to { opacity: 0; transform: translateY(-16px) scale(.15); } }
+    .cake-script {
+      position: absolute; z-index: 1; bottom: 26%; left: 0; width: 100%; text-align: center;
+      color: #63284d; font: italic 11cqw/1 var(--serif); pointer-events: none;
+    }
+    .camera-preview {
+      position: absolute; z-index: 3; left: 14px; bottom: 14px; width: 36%;
+      min-width: 99px; aspect-ratio: 4/3; border-radius: 8px; border: 1px solid var(--rose);
+      object-fit: cover; transform: scaleX(-1); background: #140d21;
+    }
+    .pinch-ring { position: absolute; bottom: 14px; left: 14px; z-index: 4; width: 36%; min-width: 99px; height: 5px; border-radius: 8px; overflow: hidden; accent-color: #ffd39f; }
+    .finale .copy { padding: 43px 0; }
+    .finale h2 { font-size: clamp(45px, 5.5vw, 78px); }
+    .letter {
+      position: relative; color: #3e2541; background:
+        repeating-linear-gradient(0deg, transparent 0px 33px, #7c4b7010 33px 34px), #fbefdf;
+      border: 1px solid #f8cccb; border-radius: 7px; box-shadow: 0 20px 48px #08061270;
+      padding: clamp(24px, 4vw, 52px); margin: 30px 0; overflow: hidden;
+    }
+    .letter p { margin: 0 0 15px; font-family: var(--serif); font-size: clamp(16px,1.5vw,19px); line-height: 1.6; }
+    .letter p:last-child { margin: 0; }
+    .letter .signature { font-style: italic; color: #884466; }
+    #letter-body { padding-bottom: 23px; }
+    .seal {
+      position: absolute; bottom: 14px; right: 18px; width: 46px; height: 46px;
+      border: 3px double #ab6588; border-radius: 50%; display: grid; place-items: center;
+      color: #884466; background: #f6d4d9; font-size: 22px; transform: rotate(-12deg); pointer-events: none;
+    }
+    .confetti { position: fixed; z-index: 9; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    @media (max-width: 900px) {
+      .frame { width: calc(100% - 64px); }
+      .stage { min-height: 500px; }
+      h1 { font-size: clamp(59px, 9vw, 90px); }
+    }
+    @media (max-width: 690px) {
+      .frame { width: calc(100% - 36px); max-width: 470px; padding-bottom: 26px; }
+      .top { min-height: 69px; }
+      .brand-mark { width: 33px; height: 33px; }
+      .brand strong { font-size: 16px; }
+      .stage { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 22px; min-height: 0; }
+      .copy, .finale .copy { padding: 33px 0 21px; }
+      h1 { font-size: clamp(56px, 13vw, 76px); }
+      h2 { font-size: clamp(46px, 11vw, 63px); }
+      .lede { margin: 15px 0 18px; }
+      .art { aspect-ratio: 1.28; }
+      .star-stage { display: grid; grid-template: none; grid-template-columns: minmax(0, 1fr); padding-block: 0 22px; }
+      .star-stage .copy { grid-area: auto; padding: 33px 0 0; }
+      .star-stage .art { grid-area: auto; grid-row: 2; }
+      .star-stage .log { grid-area: auto; grid-row: 3; margin: 18px 0; }
+      .next-wish { grid-area: auto; grid-row: 4; }
+      .progress li { flex-direction: column; gap: 1px; justify-content: center; min-height: 48px; padding: 5px 2px; font-size: 10px; }
+      .letter { margin: 0; }
+      .plate-tag { left: 18px; top: 16px; }
+      .plate-tag.bottom { bottom: 13px; right: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+      .confetti { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span>✧</span></div>
+        <strong>Princess Special</strong>
+      </div>
+      <button class="sound" id="sound" type="button" aria-pressed="true"><span aria-hidden="true">♫</span> <span id="sound-text">Sound on</span></button>
+    </header>
+
+    <main>
+      <section class="stage enter" id="invitation" aria-labelledby="invite-title">
+        <div class="copy">
+          <h1 id="invite-title" tabindex="-1">Happy 21st,<br><em>Princess.</em></h1>
+          <p class="lede">I could’ve sent you a normal birthday card. But then, how would you know it was from me?</p>
+          <button type="button" class="primary" id="start">Open your surprise <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="art">
+          <svg viewBox="0 0 520 470" class="diagram" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="heart-fill" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#ffe0da"/><stop offset=".52" stop-color="#ed9ab9"/><stop offset="1" stop-color="#873e78"/>
+              </linearGradient>
+              <radialGradient id="dust"><stop stop-color="#f5a5c2" stop-opacity=".23"/><stop offset="1" stop-color="#f5a5c2" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="260" cy="233" r="191" fill="url(#dust)"/>
+            <g fill="none" stroke="#dab2d3" stroke-width="1">
+              <circle cx="260" cy="235" r="173" stroke-opacity=".35" stroke-dasharray="3 6"/>
+              <circle cx="260" cy="235" r="151" stroke-opacity=".25"/>
+              <circle cx="260" cy="235" r="117" stroke-opacity=".25"/>
+              <path d="M61 235h398M260 55v360" stroke-opacity=".14" stroke-dasharray="5 7"/>
+              <ellipse cx="260" cy="235" rx="204" ry="65" transform="rotate(-22 260 235)" stroke-opacity=".62"/>
+              <ellipse cx="260" cy="235" rx="190" ry="67" transform="rotate(32 260 235)" stroke-opacity=".37"/>
+              <path d="M82 145v12m-6-6h12M408 306v12m-6-6h12M358 100v12m-6-6h12M147 360v12m-6-6h12"/>
+            </g>
+            <g class="heart-glow" transform="translate(25 14) scale(.9)">
+              <path d="m260 173 50-33 50 12 31 37-4 55-43 47-84 69-83-68-44-48-4-55 30-37 50-12Z" fill="url(#heart-fill)" stroke="#ffd9df" stroke-width="1.6"/>
+              <path d="m260 173-51-33-12 61 63 35 63-35-13-61Z" fill="#ffc6d2" opacity=".65"/>
+              <path d="m197 201-64 43 44 48 83-56Zm126 0 64 43-43 47-84-55Z" fill="#ad5a8b" opacity=".64"/>
+              <path d="m260 236v124l84-69Z" fill="#b76597" opacity=".76"/>
+              <path d="m260 173-63 28-38-49m38 49 12-61m-12 61-68-12m68 12-64 43m64-43 63 35 63-35m-63 35-83 56m83-56 84 55m-84-55v124m0-187 63 28 37-49m-37 49-13-61m13 61 68-12m-68 12 64 43" fill="none" stroke="#fff1e4" stroke-opacity=".65"/>
+            </g>
+            <g fill="#ffd1dc">
+              <path class="orbit-star" d="M395 144q3 16 18 18-15 2-18 18-3-16-18-18 15-2 18-18Z"/>
+              <path class="orbit-star delayed" d="M113 278q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13Z"/>
+              <path d="M318 88q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+              <circle cx="120" cy="184" r="2"/><circle cx="419" cy="244" r="2.5"/>
+              <circle cx="367" cy="340" r="2"/><circle cx="183" cy="107" r="2"/>
+              <circle cx="259" cy="399" r="2"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="stage star-stage" id="constellation" aria-labelledby="stars-title" hidden>
+        <div class="copy">
+          <h2 id="stars-title" tabindex="-1">You make my<br><em>sky brighter.</em></h2>
+          <p class="lede">Tap the three big stars. I hid something I love about you inside each one.</p>
+        </div>
+        <div class="art" id="star-map">
+          <svg viewBox="0 0 500 450" class="diagram" preserveAspectRatio="none" aria-hidden="true">
+            <g transform="translate(250 225)" fill="none" stroke="#c39abe" stroke-opacity=".24">
+              <circle r="160"/><circle r="126"/><circle r="87"/><circle r="44"/>
+              <path d="M-205 0h410M0-190v380M-149-149l298 298M149-149l-298 298" stroke-dasharray="3 7"/>
+            </g>
+            <path id="star-path" d="M115 283.5 235 139.5 385 256.5Z" fill="none" stroke="#9b78a2" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <g fill="#dfbdde" opacity=".55"><circle cx="123" cy="115" r="2"/><circle cx="186" cy="202" r="3"/><circle cx="389" cy="106" r="2"/><circle cx="312" cy="317" r="2"/><circle cx="65" cy="200" r="2"/><circle cx="423" cy="331" r="2"/><circle cx="74" cy="361" r="2"/></g>
+          </svg>
+          <button type="button" class="star-button" data-star="0" aria-label="Star 1" aria-pressed="false">✦</button>
+          <button type="button" class="star-button" data-star="1" aria-label="Star 2" aria-pressed="false">✦</button>
+          <button type="button" class="star-button" data-star="2" aria-label="Star 3" aria-pressed="false">✦</button>
+          <p class="plate-tag bottom mono" id="stars-count">0 of 3 stars found</p>
+        </div>
+        <ul id="star-log" class="log" aria-label="Messages from the stars">
+          <li>Star 01 is waiting.</li><li>Star 02 is waiting.</li><li>Star 03 is waiting.</li>
+        </ul>
+        <p class="sr-only" id="star-status" role="status"></p>
+        <button type="button" class="primary next-wish" id="to-wish" disabled>Make a wish <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="stage" id="birthday-wish" aria-labelledby="wish-title" hidden>
+        <div class="copy">
+          <h2 id="wish-title" tabindex="-1">Think of a <em>wish.</em></h2>
+          <p class="lede">Keep it in your head, or write it here. Either way, it’s just yours.</p>
+          <div id="wish-input">
+            <label class="wish-label" for="wish-text">A little wish <span class="note">(optional)</span></label>
+            <textarea id="wish-text" maxlength="220" rows="2" autocomplete="off" spellcheck="false" placeholder="Between me and the stars…"></textarea>
+          </div>
+          <div class="actions" id="candle-controls">
+            <button type="button" id="camera" class="primary" aria-pressed="false">Open your camera</button>
+            <button type="button" id="blow" class="subtle">Put it out with a tap</button>
+          </div>
+          <p id="wish-status" class="note wish-status" role="status">Use your thumb and index finger to pinch out the flame.</p>
+          <button type="button" id="to-letter" class="primary" hidden>Open your letter <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="art cake" id="cake">
+          <div class="cake-scene" aria-hidden="true">
+            <div class="dish"></div><div class="cake-tier low"></div><div class="cake-tier high"></div>
+            <div class="candle"></div><div class="flame"></div><div class="cake-script" id="cake-age">21</div>
+          </div>
+          <video class="camera-preview" id="camera-preview" playsinline muted autoplay aria-label="Your camera preview" hidden></video>
+          <progress class="pinch-ring" id="pinch-meter" max="1" value="0" aria-label="Pinch progress" hidden></progress>
+        </div>
+      </section>
+
+      <section class="stage finale" id="birthday-letter" aria-labelledby="letter-title" hidden>
+        <div class="copy">
+          <h2 id="letter-title" tabindex="-1">Best thing in<br>my <em>universe.</em></h2>
+          <p class="lede">And if I had to pick a favourite part of making this, it’s imagining you smiling right now.</p>
+          <div class="actions">
+            <button type="button" id="save-letter" class="primary">Keep the letter <span aria-hidden="true">↓</span></button>
+            <button type="button" id="replay" class="link-button">Play it again</button>
+          </div>
+        </div>
+        <article class="letter" aria-label="Your birthday letter">
+          <div id="letter-body"></div>
+          <div class="seal" aria-hidden="true">♡</div>
+        </article>
+      </section>
+      <noscript><p>This little birthday adventure needs JavaScript to open. Happy birthday, Princess. ♡</p></noscript>
+    </main>
+
+    <ol class="progress" aria-label="Birthday adventure progress">
+      <li aria-current="step"><span class="index mono" aria-hidden="true">01</span> Invitation</li>
+      <li><span class="index mono" aria-hidden="true">02</span> Star chart</li>
+      <li><span class="index mono" aria-hidden="true">03</span> Wish</li>
+      <li><span class="index mono" aria-hidden="true">04</span> The letter</li>
+    </ol>
+  </div>
+  <canvas class="confetti" id="confetti" aria-hidden="true" hidden></canvas>
+  <script>
+    "use strict";
+
+    // Personalize these fields. The same message is used for the on-screen and saved letter.
+    const birthday = {
+      age: "21",
+      nickname: "Princess",
+      stars: [
+        "The way even a simple day with you can turn into something I look forward to - whether it's going somewhere new, trying something fun together, or just spending quality time side by side.",
+        "Your laugh, your little expressions, and the way you get excited about the things you love. I hope you never lose those sparkle those parts of yourself.",
+        "How lucky I feel to have found someone I click with so naturally. It's rare to meet someone whose energy, humour and way of thinking just feel so right with yours"
+      ],
+      letter: [
+        "I hope 21 brings you more of the things that make you happy - good relationships, exciting plans, silly new experiences, and plenty of days that you wish could last a little longer.",
+        "More than anything, I hope this year gives you the space to discover more about yourself. To figure out what you really want, try things you've always been curious about, and become even more comfortable with the person you're growing into. Don't feel like you need to have everything figured out just yet. I hope you learn to enjoy your own journey, celebrate every little achievements, and find happiness in the little things along the way.",
+        "I'm really happy that I get to be part of your life, and that this is the first birthday of yours I get to celebrate with you. I also hope we get to collect many more of them hehe.",
+        "Your next side quest: pick a dessert that starts with y. I'll take you out for it. A birthday with only a digital cake on your day would be appropriate for someone who loves you that much."
+      ],
+      signature: "Love you my baby♡"
+    };
+
+    const $ = (selector) => document.querySelector(selector);
+    const sections = [...document.querySelectorAll(".stage")];
+    const steps = [...document.querySelectorAll(".progress li")];
+    const stars = [...document.querySelectorAll(".star-button")];
+    const starLog = [...$("#star-log").children];
+    const found = new Set();
+    const video = $("#camera-preview");
+    const meter = $("#pinch-meter");
+    const cameraButton = $("#camera");
+    const cameraStartLabel = cameraButton.textContent;
+    const wishStatus = $("#wish-status");
+    const defaultHint = wishStatus.textContent;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let page = 0;
+    let candleOut = false;
+    let cameraRun = 0;
+    let cameraActive = false;
+    let stream, detector, cameraFrame;
+    let audio, soundOn = true;
+    let stopConfetti = () => {};
+
+    $("#invite-title").replaceChildren(`Happy ${ordinal(birthday.age)}, `, document.createElement("br"), Object.assign(document.createElement("em"), { textContent: `${birthday.nickname}.` }));
+    $("#cake-age").textContent = birthday.age;
+    const letterLines = [`My ${birthday.nickname.toLowerCase()},`, ...birthday.letter, birthday.signature];
+    letterLines.forEach((line, index) => {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = line;
+      if (index === letterLines.length - 1) paragraph.className = "signature";
+      $("#letter-body").append(paragraph);
+    });
+
+    function ordinal(age) {
+      const n = Number(age);
+      return `${age}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"}[n % 10] || "th")}`;
+    }
+
+    function show(index) {
+      if (page === 2) stopCamera();
+      page = index;
+      sections.forEach((section, i) => {
+        section.hidden = i !== index;
+        section.classList.toggle("enter", i === index);
+      });
+      steps.forEach((step, i) => {
+        step.classList.toggle("complete", i < index);
+        if (i === index) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+      sections[index].querySelector("h1,h2").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    function chime(notes = [523.25, 659.25]) {
+      if (!soundOn) return;
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!audio) audio = new Audio();
+        if (audio.state === "suspended") audio.resume().catch(() => {});
+        const now = audio.currentTime + .025;
+        notes.forEach((note, i) => {
+          const oscillator = audio.createOscillator();
+          const gain = audio.createGain();
+          const start = now + i * .125;
+          oscillator.type = "sine";
+          oscillator.frequency.value = note;
+          gain.gain.setValueAtTime(.001, start);
+          gain.gain.exponentialRampToValueAtTime(.09, start + .035);
+          gain.gain.exponentialRampToValueAtTime(.001, start + .43);
+          oscillator.connect(gain).connect(audio.destination);
+          oscillator.start(start);
+          oscillator.stop(start + .46);
+        });
+      } catch (_) { /* The game also works without sound. */ }
+    }
+
+    $("#sound").addEventListener("click", (event) => {
+      soundOn = !soundOn;
+      event.currentTarget.setAttribute("aria-pressed", String(soundOn));
+      $("#sound-text").textContent = soundOn ? "Sound on" : "Sound off";
+      if (soundOn) chime();
+      else if (audio?.state === "running") audio.suspend().catch(() => {});
+    });
+    $("#start").addEventListener("click", () => { chime(); show(1); });
+    stars.forEach((star, i) => star.addEventListener("click", () => {
+      if (found.has(i)) return;
+      found.add(i);
+      starLog[i].textContent = birthday.stars[i];
+      starLog[i].classList.add("found");
+      star.setAttribute("aria-pressed", "true");
+      $("#stars-count").textContent = `${found.size} of 3 stars found`;
+      $("#star-status").textContent = `${birthday.stars[i]} ${found.size === stars.length ? "All stars found. You can make a wish." : ""}`;
+      chime([[523.25, 783.99], [587.33, 880], [659.25, 987.77]][i]);
+      if (found.size === stars.length) {
+        $("#star-path").setAttribute("stroke", "#ffd09f");
+        $("#star-path").setAttribute("stroke-dasharray", "none");
+        $("#to-wish").disabled = false;
+      }
+    }));
+    $("#to-wish").addEventListener("click", () => { if (found.size === stars.length) show(2); });
+
+    function makeWish(method) {
+      if (page !== 2 || candleOut) return;
+      candleOut = true;
+      stopCamera();
+      $("#cake").classList.add("out");
+      $("#wish-text").value = "";
+      $("#wish-input").hidden = true;
+      $("#candle-controls").hidden = true;
+      wishStatus.textContent = method === "pinch" ? "You did it! Wish sent to the stars." : "Wish sent to the stars.";
+      $("#to-letter").hidden = false;
+      $("#to-letter").focus();
+      chime([523.25, 659.25, 783.99, 1046.5]);
+      celebrate(38);
+    }
+    $("#blow").addEventListener("click", () => makeWish("tap"));
+    $("#to-letter").addEventListener("click", () => {
+      if (!candleOut) return;
+      show(3);
+      chime([523.25, 659.25, 783.99, 987.77, 1046.5]);
+      celebrate(105);
+    });
+
+    const visionSource = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";
+    const modelSource = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+    function stopCamera() {
+      cameraRun++;
+      cameraActive = false;
+      cancelAnimationFrame(cameraFrame);
+      stream?.getTracks().forEach((track) => track.stop());
+      stream = undefined;
+      video.pause();
+      video.srcObject = null;
+      video.hidden = meter.hidden = true;
+      meter.value = 0;
+      detector?.close();
+      detector = undefined;
+      cameraButton.setAttribute("aria-pressed", "false");
+      cameraButton.textContent = cameraStartLabel;
+    }
+
+    cameraButton.addEventListener("click", async () => {
+      if (cameraActive) {
+        stopCamera();
+        wishStatus.textContent = "Camera off. You can still tap to blow out the candle.";
+        return;
+      }
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        wishStatus.textContent = "Camera isn’t available here. The tap button does the same thing.";
+        return;
+      }
+      const run = ++cameraRun;
+      cameraActive = true;
+      cameraButton.setAttribute("aria-pressed", "true");
+      cameraButton.textContent = "Turn camera off";
+      wishStatus.textContent = "Allow camera access to pinch out the candle. Your video stays on this device.";
+      try {
+        const input = await navigator.mediaDevices.getUserMedia({
+          audio: false, video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 360 } }
+        });
+        if (run !== cameraRun) {
+          input.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        stream = input;
+        video.srcObject = input;
+        video.hidden = false;
+        if (matchMedia("(max-width: 690px)").matches) video.scrollIntoView({ block: "nearest" });
+        wishStatus.textContent = "Getting the hand tracker ready… You can still tap to make your wish.";
+        const { FilesetResolver, HandLandmarker } = await import(`${visionSource}/vision_bundle.mjs`);
+        if (run !== cameraRun) return;
+        const files = await FilesetResolver.forVisionTasks(`${visionSource}/wasm`);
+        if (run !== cameraRun) return;
+        const tracker = await HandLandmarker.createFromOptions(files, {
+          runningMode: "VIDEO", numHands: 1,
+          baseOptions: { modelAssetPath: modelSource, delegate: "CPU" }
+        });
+        if (run !== cameraRun) { tracker.close(); return; }
+        detector = tracker;
+        meter.hidden = false;
+        wishStatus.textContent = "Show an open hand. Then touch your thumb and index finger together and hold briefly.";
+        watchHand(run);
+      } catch (error) {
+        if (run !== cameraRun) return;
+        stopCamera();
+        wishStatus.textContent = error?.name === "NotAllowedError"
+          ? "Camera access wasn’t allowed. You can put out the flame with a tap."
+          : "The hand tracker couldn’t start. You can put out the flame with a tap.";
+      }
+    });
+
+    function watchHand(run) {
+      let lastFrame = -1, lastCheck = -100, pinchSince = null, isReady = false;
+      const distance = (a, b) => Math.hypot((a.x - b.x) * video.videoWidth / video.videoHeight, a.y - b.y);
+      function frame(now) {
+        if (run !== cameraRun) return;
+        if (video.readyState >= 2 && video.videoHeight > 0 && video.currentTime !== lastFrame && now - lastCheck >= 55) {
+          lastFrame = video.currentTime;
+          if (now - lastCheck > 240) pinchSince = null;
+          lastCheck = now;
+          try {
+            const hand = detector.detectForVideo(video, now).landmarks?.[0];
+            if (hand?.length === 21) {
+              const palm = Math.max(distance(hand[0], hand[9]), distance(hand[5], hand[17]), .001);
+              const ratio = distance(hand[4], hand[8]) / palm;
+              if (ratio > .58) isReady = true;
+              if (isReady && ratio < .36) {
+                if (pinchSince === null) pinchSince = now;
+                meter.value = (now - pinchSince) / 480;
+                if (meter.value >= 1) { makeWish("pinch"); return; }
+              } else { pinchSince = null; meter.value = 0; }
+            } else { isReady = false; pinchSince = null; meter.value = 0; }
+          } catch (_) {
+            stopCamera();
+            wishStatus.textContent = "Hand tracking stopped. You can still tap to blow out the candle.";
+            return;
+          }
+        }
+        cameraFrame = requestAnimationFrame(frame);
+      }
+      cameraFrame = requestAnimationFrame(frame);
+    }
+    window.addEventListener("pagehide", () => { if (cameraActive) stopCamera(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && cameraActive) {
+        stopCamera();
+        wishStatus.textContent = "Camera off. Turn it back on when you’re ready, or use the tap button.";
+      }
+    });
+
+    function celebrate(count) {
+      if (reducedMotion.matches) return;
+      stopConfetti();
+      const canvas = $("#confetti");
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      const width = innerWidth, height = innerHeight;
+      const scale = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = width * scale; canvas.height = height * scale;
+      context.scale(scale, scale);
+      const colours = ["#ffc3d3", "#ffe4a6", "#e0b5ff", "#fff2df"];
+      const pieces = Array.from({ length: count }, (_, i) => ({
+        x: width * (.3 + Math.random() * .4), y: -Math.random() * height * .5,
+        dx: (Math.random() - .5) * 150, dy: 125 + Math.random() * 190,
+        size: 2 + Math.random() * 4, angle: Math.random() * Math.PI,
+        spin: (Math.random() - .5) * 7, colour: colours[i % colours.length]
+      }));
+      canvas.hidden = false;
+      const start = performance.now();
+      let next;
+      stopConfetti = () => { cancelAnimationFrame(next); canvas.hidden = true; };
+      function draw(time) {
+        const t = (time - start) / 1000;
+        if (t >= 3.5 || reducedMotion.matches) { stopConfetti(); return; }
+        context.clearRect(0, 0, width, height);
+        context.globalAlpha = Math.min(1, (3.5 - t) * 1.4);
+        pieces.forEach((p) => {
+          context.save();
+          context.translate(p.x + p.dx * t, p.y + p.dy * t + 28 * t * t);
+          context.rotate(p.angle + p.spin * t);
+          context.fillStyle = p.colour;
+          context.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.75);
+          context.restore();
+        });
+        next = requestAnimationFrame(draw);
+      }
+      next = requestAnimationFrame(draw);
+    }
+
+    $("#save-letter").addEventListener("click", () => {
+      const contents = `Happy ${ordinal(birthday.age)}, ${birthday.nickname}!\n\n${letterLines.join("\n\n")}\n`;
+      const url = URL.createObjectURL(new Blob([contents], { type: "text/plain;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "a-little-birthday-letter.txt";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+
+    $("#replay").addEventListener("click", () => {
+      stopConfetti();
+      found.clear();
+      stars.forEach((star, i) => {
+        star.setAttribute("aria-pressed", "false");
+        starLog[i].textContent = `Star 0${i + 1} is waiting.`;
+        starLog[i].classList.remove("found");
+      });
+      $("#star-status").textContent = "";
+      $("#stars-count").textContent = "0 of 3 stars found";
+      $("#star-path").setAttribute("stroke", "#9b78a2");
+      $("#star-path").setAttribute("stroke-dasharray", "4 7");
+      $("#to-wish").disabled = true;
+      candleOut = false;
+      $("#cake").classList.remove("out");
+      $("#wish-text").value = "";
+      $("#wish-input").hidden = false;
+      $("#candle-controls").hidden = false;
+      $("#to-letter").hidden = true;
+      wishStatus.textContent = defaultHint;
+      show(0);
+    });
+  </script>
+</body>
+</html>
